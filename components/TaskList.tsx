@@ -1,13 +1,14 @@
 import { FlatList, StyleSheet, Text, View } from "react-native";
-import { Task } from "../App";
 import TaskItem from "./TaskItem";
+import type { Task } from "../hooks/useTodos";
 
 type Props = {
   tasks: Task[];
   onToggle: (id: string) => void;
+  onRemove: (id: string) => void;
 };
 
-export default function TaskList({ tasks, onToggle }: Props) {
+export default function TaskList({ tasks, onToggle, onRemove }: Props) {
   return (
     <View style={styles.container}>
       {tasks.length === 0 ? (
@@ -17,7 +18,7 @@ export default function TaskList({ tasks, onToggle }: Props) {
           data={tasks}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
-            <TaskItem task={item} onToggle={onToggle} />
+            <TaskItem task={item} onToggle={onToggle} onRemove={onRemove} />
           )}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
         />
